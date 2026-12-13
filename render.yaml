@@ -1,6 +1,7 @@
 services:
   - type: web
     name: clearflow-api
+    plan: free
     runtime: node
     rootDir: backend
     buildCommand: npm install
@@ -25,9 +26,9 @@ services:
         generateValue: true
       - key: FRONTEND_URL
         sync: false
-
   - type: web
     name: clearflow-frontend
+    plan: free
     runtime: node
     rootDir: frontend
     buildCommand: npm install && npm run build
