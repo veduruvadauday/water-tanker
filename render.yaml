@@ -21,7 +21,7 @@ services:
       - key: DB_PASSWORD
         sync: false
       - key: DB_NAME
-        value: clearflow
+        value: test
       - key: JWT_SECRET
         generateValue: true
       - key: FRONTEND_URL
