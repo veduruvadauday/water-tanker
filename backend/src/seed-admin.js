@@ -1,0 +1,11 @@
+import bcrypt from 'bcryptjs';
+import dotenv from 'dotenv';
+import { pool } from './db.js';
+dotenv.config();
+const email = process.env.ADMIN_EMAIL || 'admin@clearflow.local';
+const password = process.env.ADMIN_PASSWORD || 'ChangeMe123!';
+const hash = await bcrypt.hash(password, 12);
+await pool.query('INSERT INTO admins (email,password_hash) VALUES (?,?) ON DUPLICATE KEY UPDATE password_hash=VALUES(password_hash)', [email, hash]);
+await pool.query('INSERT IGNORE INTO settings (id,working_days) VALUES (1,?)', [JSON.stringify([1,2,3,4,5,6])]);
+console.log(`Admin ready: ${email} / ${password}`);
+await pool.end();
